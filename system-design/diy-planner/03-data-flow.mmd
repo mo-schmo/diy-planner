@@ -1,0 +1,75 @@
+%% Three sequence diagrams covering the primary data flows.
+%% Render each block separately in tools that support only one diagram per file.
+
+%% --- 1. Capture -> Project -----------------------------------------------
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant UI as SwiftUI View
+    participant Cap as Capture Module
+    participant RP as RoomPlan API
+    participant AR as ARKit/LiDAR
+    participant SS as Scene Store
+    participant DB as SQLite
+
+    U->>UI: Tap "New Project"
+    UI->>Cap: startCaptureSession()
+    Cap->>RP: RoomCaptureSession.run()
+    RP->>AR: Configure ARSession + LiDAR
+    loop scan
+        AR-->>RP: frames + depth
+        RP-->>Cap: live RoomCaptureView updates
+        Cap-->>UI: coverage % + guidance text
+    end
+    U->>UI: Tap "Done"
+    Cap->>RP: stop()
+    RP-->>Cap: CapturedRoom + USDZ
+    Cap->>SS: createProject(capturedRoom, usdz)
+    SS->>SS: write room.usdz, room.json, thumbnail
+    SS->>DB: INSERT project metadata
+    SS-->>UI: Project ready
+
+%% --- 2. Material assignment -> BoM ---------------------------------------
+%% sequenceDiagram
+%%     autonumber
+%%     participant U as User
+%%     participant UI as Editor View
+%%     participant Ed as Editor Module
+%%     participant SS as Scene Store
+%%     participant Cat as Catalog
+%%     participant BoM as BoM Calculator
+%%
+%%     U->>UI: Tap floor surface
+%%     UI->>Ed: hitTest(point)
+%%     Ed-->>UI: surfaceId = "floor_1", area = 4.8 m^2
+%%     UI->>Cat: listMaterials(type: .floorTile)
+%%     Cat-->>UI: [materials...]
+%%     U->>UI: Pick "12x24 Marble-Look"
+%%     UI->>Ed: assignMaterial(surfaceId, materialId, groutWidth: 3mm)
+%%     Ed->>Ed: update RealityKit material + UV scale
+%%     Ed->>SS: write assignments.json
+%%     UI->>BoM: recompute(project)
+%%     BoM->>SS: read surfaces + assignments
+%%     BoM->>Cat: lookup material metadata
+%%     BoM-->>UI: { tiles: 47, boxes: 3, grout_kg: 4.5, est_cost: $187 }
+
+%% --- 3. Export -----------------------------------------------------------
+%% sequenceDiagram
+%%     autonumber
+%%     participant U as User
+%%     participant UI as SwiftUI
+%%     participant Ex as Export Module
+%%     participant SS as Scene Store
+%%     participant BoM as BoM Calculator
+%%
+%%     U->>UI: Tap "Share"
+%%     UI->>Ex: exportProject(.pdf | .usdz)
+%%     Ex->>SS: load scene + assignments
+%%     Ex->>BoM: getBoM()
+%%     alt USDZ
+%%         Ex->>Ex: bake assigned materials into USDZ
+%%     else PDF
+%%         Ex->>Ex: render summary + measurements + BoM via PDFKit
+%%     end
+%%     Ex-->>UI: file URL
+%%     UI->>U: ShareSheet

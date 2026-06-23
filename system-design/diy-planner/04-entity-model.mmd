@@ -1,0 +1,65 @@
+erDiagram
+    PROJECT ||--|| ROOM : has
+    ROOM ||--o{ SURFACE : contains
+    ROOM ||--o{ FIXTURE : contains
+    SURFACE ||--o| ASSIGNMENT : "may have"
+    ASSIGNMENT }o--|| MATERIAL : references
+    PROJECT ||--o{ BOM_LINE : produces
+
+    PROJECT {
+        uuid id PK
+        string name
+        timestamp created_at
+        timestamp updated_at
+        string units "metric|imperial"
+        float waste_factor "default 0.10"
+    }
+    ROOM {
+        uuid id PK
+        uuid project_id FK
+        float width_m
+        float length_m
+        float height_m
+        blob usdz_path
+        json roomplan_json
+    }
+    SURFACE {
+        uuid id PK
+        uuid room_id FK
+        string kind "floor|wall|ceiling|countertop"
+        float area_m2
+        json polygon "world-space outline"
+        json plane_normal
+    }
+    FIXTURE {
+        uuid id PK
+        uuid room_id FK
+        string kind "toilet|sink|bathtub|vanity|door|window"
+        json bounding_box
+    }
+    MATERIAL {
+        string id PK
+        string type "tile|paint|finish"
+        string display_name
+        json dimensions
+        float price_per_unit
+        string price_unit "box|gallon|sqft"
+        json pbr_textures
+    }
+    ASSIGNMENT {
+        uuid id PK
+        uuid surface_id FK
+        string material_id FK
+        float grout_width_mm
+        string pattern
+        float rotation_deg
+        json offset
+    }
+    BOM_LINE {
+        uuid id PK
+        uuid project_id FK
+        string material_id FK
+        float quantity
+        string unit
+        float subtotal_usd
+    }

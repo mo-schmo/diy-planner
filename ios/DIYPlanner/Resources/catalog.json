@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "materials": [
+    {
+      "id": "porcelain-subway-white-3x6",
+      "displayName": "Classic White Subway Tile",
+      "brand": "Generic",
+      "type": "wallTile",
+      "dimensionsMillimeters": { "width": 76.2, "height": 152.4, "thickness": 8 },
+      "coverage": {
+        "perUnitMeters2": 0.93,
+        "piecesPerUnit": 80,
+        "unitName": "box"
+      },
+      "pricing": { "pricePerUnitUSD": 32.99, "currency": "USD" },
+      "defaultPattern": "offsetHalf",
+      "defaultGroutWidthMillimeters": 2
+    },
+    {
+      "id": "porcelain-marble-look-12x24",
+      "displayName": "Carrara Marble Look 12x24",
+      "brand": "Generic",
+      "type": "floorTile",
+      "dimensionsMillimeters": { "width": 304.8, "height": 609.6, "thickness": 10 },
+      "coverage": {
+        "perUnitMeters2": 1.49,
+        "piecesPerUnit": 8,
+        "unitName": "box"
+      },
+      "pricing": { "pricePerUnitUSD": 58.50, "currency": "USD" },
+      "defaultPattern": "offsetThird",
+      "defaultGroutWidthMillimeters": 3
+    },
+    {
+      "id": "hex-mosaic-black-2in",
+      "displayName": "Black Hex Mosaic 2\"",
+      "brand": "Generic",
+      "type": "floorTile",
+      "dimensionsMillimeters": { "width": 50.8, "height": 50.8, "thickness": 6 },
+      "coverage": {
+        "perUnitMeters2": 0.93,
+        "piecesPerUnit": 380,
+        "unitName": "sheet-box"
+      },
+      "pricing": { "pricePerUnitUSD": 47.00, "currency": "USD" },
+      "defaultPattern": "stack",
+      "defaultGroutWidthMillimeters": 2
+    },
+    {
+      "id": "lvt-oak-7x48",
+      "displayName": "Wood-Look LVT, Natural Oak",
+      "brand": "Generic",
+      "type": "lvt",
+      "dimensionsMillimeters": { "width": 177.8, "height": 1219.2, "thickness": 5 },
+      "coverage": {
+        "perUnitMeters2": 2.04,
+        "piecesPerUnit": 10,
+        "unitName": "box"
+      },
+      "pricing": { "pricePerUnitUSD": 79.00, "currency": "USD" },
+      "defaultPattern": "offsetThird",
+      "defaultGroutWidthMillimeters": 0
+    },
+    {
+      "id": "paint-eggshell-white",
+      "displayName": "Eggshell Bath Paint, Pure White",
+      "brand": "Generic",
+      "type": "paint",
+      "dimensionsMillimeters": { "width": 0, "height": 0 },
+      "coverage": {
+        "perUnitMeters2": 32.5,
+        "unitName": "gallon"
+      },
+      "pricing": { "pricePerUnitUSD": 42.00, "currency": "USD" },
+      "defaultGroutWidthMillimeters": 0
+    },
+    {
+      "id": "paint-eggshell-deep-blue",
+      "displayName": "Eggshell Bath Paint, Deep Blue",
+      "brand": "Generic",
+      "type": "paint",
+      "dimensionsMillimeters": { "width": 0, "height": 0 },
+      "coverage": {
+        "perUnitMeters2": 32.5,
+        "unitName": "gallon"
+      },
+      "pricing": { "pricePerUnitUSD": 49.00, "currency": "USD" }
+    },
+    {
+      "id": "natural-stone-travertine-12x12",
+      "displayName": "Honed Travertine 12x12",
+      "brand": "Generic",
+      "type": "naturalStone",
+      "dimensionsMillimeters": { "width": 304.8, "height": 304.8, "thickness": 12 },
+      "coverage": {
+        "perUnitMeters2": 0.93,
+        "piecesPerUnit": 10,
+        "unitName": "box"
+      },
+      "pricing": { "pricePerUnitUSD": 64.00, "currency": "USD" },
+      "defaultPattern": "grid",
+      "defaultGroutWidthMillimeters": 3
+    }
+  ]
+}

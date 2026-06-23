@@ -1,0 +1,34 @@
+graph TD
+    subgraph iOSApp["iOS App (Swift / SwiftUI)"]
+        UI[UI Layer<br/>SwiftUI]
+        Capture[Capture Module<br/>ARKit + RoomPlan]
+        SceneStore[Scene Store<br/>USDZ + JSON metadata]
+        Editor[Editor Module<br/>RealityKit]
+        Catalog[Material Catalog<br/>Local JSON]
+        BoM[BoM Calculator<br/>Pure Swift]
+        Export[Export Module<br/>PDFKit + USDZ]
+        LocalDB[(SQLite<br/>via GRDB)]
+    end
+
+    subgraph CloudOptional["Cloud Backend (optional, v1.1)"]
+        Auth[Auth<br/>Supabase Auth]
+        ProjectsAPI[Projects API<br/>Supabase PostgREST]
+        Storage[Object Storage<br/>Supabase Storage]
+        CatalogCDN[Catalog CDN<br/>Cloudflare R2]
+    end
+
+    UI --> Capture
+    UI --> Editor
+    UI --> Export
+    Capture -->|CapturedRoom| SceneStore
+    SceneStore --> Editor
+    Editor -->|read materials| Catalog
+    Editor -->|surface assignments| SceneStore
+    SceneStore --> BoM
+    BoM --> Export
+    SceneStore <--> LocalDB
+
+    SceneStore -.->|opt-in sync| Storage
+    LocalDB -.->|opt-in sync| ProjectsAPI
+    Catalog -.->|periodic refresh| CatalogCDN
+    UI -.->|sign in| Auth
